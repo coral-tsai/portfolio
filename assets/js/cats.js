@@ -1,191 +1,171 @@
 /*
- * Neko (內褲) — tuxedo boy: black coat, white bib, white chin, white mittens,
- *   a little white fleck on the forehead, amber eyes. Dopey, loves food and round things.
- * Dango (短褲) — calico girl: black mask over both eyes, orange blaze on the forehead,
- *   white muzzle and chest, tabby-striped orange/black body, fluffy dark tail.
+ * Neko (內褲): tuxedo boy. Black coat, white bib and chin, white mittens,
+ *   a little white fleck on the forehead. Dopey, loves food and round things.
+ * Dango (短褲): calico girl. Black mask over both eyes, orange blaze on the
+ *   forehead, white muzzle and chest, tabby orange/black body, fluffy dark tail.
  *   Clingy, mischievous, loves anything that flutters.
- * Both purr. A lot.
+ *
+ * Drawn in a chunky, hand-inked style: one blobby silhouette (no neck),
+ * thick wobbly outline, flat fills, tiny face.
  */
 (function () {
-  const PALETTE = {
-    neko: {
-      fur: "#1f1c1b",
-      white: "#fbf8f3",
-      eye: "#e2a43b",
-      nose: "#3d3534",
-      innerEar: "#8a5d57",
-      line: "#e6dacd",
-      whisker: "#d9cec2",
-    },
-    dango: {
-      fur: "#2a211e",
-      white: "#fbf8f3",
-      orange: "#e0954a",
-      stripe: "#b8692e",
-      eye: "#d99a3a",
-      nose: "#f0a7a1",
-      innerEar: "#efb2ab",
-      line: "#e6dacd",
-      whisker: "#a99c90",
-    },
+  const INK = "#231f1c";
+  const C = {
+    black: "#2a2522",
+    white: "#fbf6ec",
+    orange: "#e8913f",
+    stripe: "#b9622a",
+    pinkEar: "#e9a6a0",
+    nose: "#ef9b98",
+    blush: "#f4a3a8",
   };
+  const SW = 5; // outline width
 
   let uid = 0;
 
-  const HEAD =
-    "M50 94 C50 60 74 46 100 46 C126 46 150 60 150 94 C150 122 128 138 100 138 C72 138 50 122 50 94Z";
+  /* One shared set of filters: a slight wobble so lines look hand-drawn. */
+  function ensureFilters() {
+    if (document.getElementById("cat-filters")) return;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("id", "cat-filters");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("width", "0");
+    svg.setAttribute("height", "0");
+    svg.style.position = "absolute";
+    svg.innerHTML = `
+      <filter id="ink-wobble" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" />
+        <feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>`;
+    document.body.prepend(svg);
+  }
 
-  function eye(cx, c) {
-    return `
-      <g class="eye" transform="translate(${cx} 94)">
+  /* ---------- Shapes ---------- */
+  const SIT =
+    "M44 206 C37 176 37 140 43 114 C35 98 33 78 39 62 L44 20 L76 42 Q100 34 124 42 L156 20 L161 62 C167 78 165 98 157 114 C163 140 163 176 156 206 Q100 214 44 206 Z";
+  const CURL =
+    "M26 124 C18 98 26 70 44 60 L46 30 L70 48 Q84 44 98 48 L116 32 L120 62 C152 50 204 58 216 94 C224 122 204 138 168 138 L46 138 C34 138 28 132 26 124 Z";
+
+  /* Face, drawn around (0,0). */
+  function face(kind) {
+    const onDark = kind === "neko";
+    const feature = onDark ? C.white : INK;
+    const eye = (x) => `
+      <g class="eye" transform="translate(${x} 0)">
         <g class="eye-open">
-          <circle r="9.5" fill="${c.eye}" />
-          <g class="pupil">
-            <ellipse class="pupil-shape" rx="3.4" ry="7.2" fill="#14100e" />
-            <circle cx="2.6" cy="-3.2" r="2" fill="#fff" />
-          </g>
+          <ellipse rx="8" ry="7.4" fill="${C.white}" stroke="${INK}" stroke-width="2.6" />
+          <g class="pupil"><circle class="pupil-shape" r="3.6" fill="${INK}" /></g>
         </g>
-        <path class="eye-closed" d="M-9 1 Q0 7 9 1" fill="none" stroke="${c.line}" stroke-width="3" stroke-linecap="round" />
+        <path class="eye-closed" d="M-8 2 Q0 -6 8 2" fill="none" stroke="${feature}" stroke-width="3.2" stroke-linecap="round" />
+      </g>`;
+    return `
+      ${eye(-22)}${eye(22)}
+      ${kind === "dango" ? `<ellipse cx="-30" cy="16" rx="7" ry="4" fill="${C.blush}" opacity=".8" /><ellipse cx="30" cy="16" rx="7" ry="4" fill="${C.blush}" opacity=".8" />` : ""}
+      <path d="M-4.5 10 Q0 8 4.5 10 Q2.5 14.5 0 15 Q-2.5 14.5 -4.5 10Z" fill="${onDark ? "#d98b86" : C.nose}" />
+      <path d="M-9 19 Q-4.5 23.5 0 18.5 Q4.5 23.5 9 19" fill="none" stroke="${feature}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <g stroke="${feature}" stroke-width="2.2" stroke-linecap="round">
+        <path d="M-30 6 L-50 3" /><path d="M-30 12 L-52 13" /><path d="M-29 18 L-47 23" />
+        <path d="M30 6 L50 3" /><path d="M30 12 L52 13" /><path d="M29 18 L47 23" />
       </g>`;
   }
 
-  function face(kind, c, id) {
+  /* Coat patterns, clipped to the silhouette. */
+  function sitCoat(kind) {
     if (kind === "neko") {
       return `
-        <path d="${HEAD}" fill="${c.fur}" />
-        <g clip-path="url(#${id}-head)">
-          <ellipse cx="100" cy="141" rx="13" ry="7" fill="${c.white}" />
-          <path d="M99.5 56 q2.2 6 -0.4 13" fill="none" stroke="${c.white}" stroke-width="2.4" stroke-linecap="round" opacity=".85" />
-          <path d="M103 60 q1 3 -0.4 6" fill="none" stroke="${c.white}" stroke-width="1.4" stroke-linecap="round" opacity=".6" />
-        </g>`;
+        <rect width="200" height="220" fill="${C.black}" />
+        <path d="M74 104 Q100 118 126 104 C130 134 124 166 100 180 C76 166 70 134 74 104Z" fill="${C.white}" />
+        <path d="M76 194 Q100 190 124 194 V216 H76Z" fill="${C.white}" />
+        <path d="M99 50 q3 7 0 14" fill="none" stroke="${C.white}" stroke-width="3" stroke-linecap="round" />`;
     }
     return `
-      <path d="${HEAD}" fill="${c.white}" />
-      <g clip-path="url(#${id}-head)">
-        <path d="M40 40 H97 C97 58 93 72 95 90 C90 100 80 106 64 108 L40 114Z" fill="${c.fur}" />
-        <path d="M160 40 H103 C103 58 107 72 105 90 C110 100 120 106 136 108 L160 114Z" fill="${c.fur}" />
-        <path d="M86 40 C94 52 97 64 96 82 C89 70 80 58 70 46Z" fill="${c.orange}" />
-      </g>`;
-  }
-
-  function head(kind, id) {
-    const c = PALETTE[kind];
-    const earFill = c.fur;
-    const rightEarFill = kind === "dango" ? c.orange : c.fur;
-    return `
-      <g class="head">
-        <path class="ear ear-l" d="M58 78 L63 28 L97 56 Z" fill="${earFill}" stroke="${earFill}" stroke-width="6" stroke-linejoin="round" />
-        <path class="ear ear-r" d="M142 78 L137 28 L103 56 Z" fill="${rightEarFill}" stroke="${rightEarFill}" stroke-width="6" stroke-linejoin="round" />
-        <path d="M67 64 L68 40 L88 56Z" fill="${c.innerEar}" />
-        <path d="M133 64 L132 40 L112 56Z" fill="${c.innerEar}" />
-        ${face(kind, c, id)}
-        ${eye(80, c)}
-        ${eye(120, c)}
-        <path d="M95 106 Q100 103 105 106 Q103 111.5 100 112.5 Q97 111.5 95 106Z" fill="${c.nose}" />
-        <path d="M100 112.5 Q100 118 94.5 119 M100 112.5 Q100 118 105.5 119" fill="none" stroke="${c.line}" stroke-width="2" stroke-linecap="round" opacity="${kind === "neko" ? 0.7 : 0.9}" />
-        <g class="whiskers" stroke="${c.whisker}" stroke-width="1.4" stroke-linecap="round" fill="none">
-          <path d="M80 110 Q58 104 34 104" /><path d="M80 114 Q58 114 32 118" /><path d="M82 118 Q62 124 40 132" />
-          <path d="M120 110 Q142 104 166 104" /><path d="M120 114 Q142 114 168 118" /><path d="M118 118 Q138 124 160 132" />
-        </g>
-      </g>`;
-  }
-
-  function defs(id) {
-    return `
-      <defs>
-        <clipPath id="${id}-head"><path d="${HEAD}" /></clipPath>
-        <clipPath id="${id}-body"><path d="M60 212 C52 176 64 134 100 130 C136 134 148 176 140 212Z" /></clipPath>
-        <clipPath id="${id}-curl"><ellipse cx="128" cy="96" rx="84" ry="38" /></clipPath>
-      </defs>`;
-  }
-
-  function tail(kind, c, d) {
-    if (kind === "neko") {
-      return `<path d="${d}" fill="none" stroke="${c.fur}" stroke-width="14" stroke-linecap="round" />`;
-    }
-    return `
-      <path d="${d}" fill="none" stroke="${c.fur}" stroke-width="19" stroke-linecap="round" />
-      <path d="${d}" fill="none" stroke="${c.orange}" stroke-width="19" stroke-dasharray="9 16" opacity=".75" />`;
-  }
-
-  function sitBody(kind, id) {
-    const c = PALETTE[kind];
-    const body = "M60 212 C52 176 64 134 100 130 C136 134 148 176 140 212Z";
-    let pattern;
-    if (kind === "neko") {
-      pattern = `
-        <path d="${body}" fill="${c.fur}" />
-        <path d="M82 134 C90 150 110 150 118 134 C124 164 116 196 100 204 C84 196 76 164 82 134Z" fill="${c.white}" />`;
-    } else {
-      pattern = `
-        <path d="${body}" fill="${c.orange}" />
-        <g clip-path="url(#${id}-body)">
-          <path d="M44 146 C70 142 82 170 70 198 L44 214Z" fill="${c.fur}" />
-          <path d="M156 144 C132 146 122 176 134 208 L156 214Z" fill="${c.fur}" />
-          <g fill="none" stroke="${c.stripe}" stroke-width="4" stroke-linecap="round" opacity=".7">
-            <path d="M74 154 q8 4 10 12" /><path d="M72 176 q8 3 10 11" /><path d="M126 160 q-8 4 -10 12" />
-          </g>
-          <path d="M86 134 C94 146 106 146 114 134 C119 160 112 186 100 194 C88 186 81 160 86 134Z" fill="${c.white}" />
-        </g>`;
-    }
-    return `
-      <ellipse cx="100" cy="219" rx="62" ry="6" fill="#000" opacity=".08" />
-      <g class="tail">${tail(kind, c, "M134 206 C172 210 186 186 180 156 C176 138 186 128 194 134")}</g>
-      ${pattern}
-      <g fill="${c.white}">
-        <ellipse cx="84" cy="212" rx="15" ry="8.5" /><ellipse cx="116" cy="212" rx="15" ry="8.5" />
+      <rect width="200" height="220" fill="${C.white}" />
+      <path d="M30 104 C62 104 84 128 82 160 C80 184 80 204 78 220 H30Z" fill="${C.orange}" />
+      <path d="M30 104 C50 108 62 120 64 140 C50 150 40 170 30 176Z" fill="${C.black}" />
+      <path d="M170 104 C138 104 116 128 118 160 C120 184 120 204 122 220 H170Z" fill="${C.black}" />
+      <path d="M170 150 C150 152 138 170 142 196 L170 200Z" fill="${C.orange}" />
+      <g fill="none" stroke="${C.stripe}" stroke-width="4" stroke-linecap="round">
+        <path d="M62 164 q8 4 10 12" /><path d="M56 184 q8 4 10 12" /><path d="M160 166 q-8 4 -8 12" />
       </g>
-      <g stroke="#d7cbbf" stroke-width="1.4" stroke-linecap="round">
-        <path d="M80 208 v6" /><path d="M88 208 v6" /><path d="M112 208 v6" /><path d="M120 208 v6" />
+      <path d="M78 194 Q100 190 122 194 V216 H78Z" fill="${C.white}" />
+      <path d="M30 20 H97 C96 44 92 64 96 84 C88 96 72 100 52 100 L30 104Z" fill="${C.black}" />
+      <path d="M170 20 H103 C104 44 108 64 104 84 C112 96 128 100 148 100 L170 104Z" fill="${C.black}" />
+      <path d="M84 34 C94 46 97 58 96 76 C88 64 78 54 68 46Z" fill="${C.orange}" />
+      <path d="M124 34 L170 20 V60 C156 50 140 42 124 34Z" fill="${C.orange}" />`;
+  }
+
+  function curlCoat(kind) {
+    if (kind === "neko") {
+      return `
+        <rect width="230" height="150" fill="${C.black}" />
+        <ellipse cx="72" cy="128" rx="18" ry="10" fill="${C.white}" />
+        <path d="M71 56 q3 6 0 12" fill="none" stroke="${C.white}" stroke-width="3" stroke-linecap="round" />`;
+    }
+    return `
+      <rect width="230" height="150" fill="${C.orange}" />
+      <path d="M120 50 C150 74 176 62 230 60 V150 H178 C184 116 150 100 120 50Z" fill="${C.black}" />
+      <g fill="none" stroke="${C.stripe}" stroke-width="4" stroke-linecap="round">
+        <path d="M128 96 q6 8 4 18" /><path d="M146 100 q6 8 4 18" />
+      </g>
+      <path d="M20 40 H70 C70 60 64 80 70 96 C58 108 40 110 20 110Z" fill="${C.black}" />
+      <path d="M124 40 H74 C76 60 82 80 76 96 C88 108 106 110 124 110Z" fill="${C.black}" />
+      <path d="M50 116 C60 108 84 108 96 116 C96 130 84 140 72 140 C60 140 50 130 50 116Z" fill="${C.white}" />
+      <path d="M62 44 C68 54 70 62 70 74 C64 66 58 58 52 52Z" fill="${C.orange}" />`;
+  }
+
+  function tail(kind, d) {
+    const fill = kind === "neko" ? C.black : C.black;
+    const band =
+      kind === "dango"
+        ? `<path d="${d}" fill="none" stroke="${C.orange}" stroke-width="13" stroke-dasharray="10 18" />`
+        : "";
+    return `
+      <g class="tail">
+        <path d="${d}" fill="none" stroke="${INK}" stroke-width="${kind === "dango" ? 24 : 21}" stroke-linecap="round" />
+        <path d="${d}" fill="none" stroke="${fill}" stroke-width="${kind === "dango" ? 14 : 11}" stroke-linecap="round" />
+        ${band}
       </g>`;
   }
 
-  function curlBody(kind, id) {
-    const c = PALETTE[kind];
-    let pattern;
-    if (kind === "neko") {
-      pattern = `<ellipse cx="128" cy="96" rx="84" ry="38" fill="${c.fur}" />`;
-    } else {
-      pattern = `
-        <ellipse cx="128" cy="96" rx="84" ry="38" fill="${c.orange}" />
-        <g clip-path="url(#${id}-curl)">
-          <path d="M120 50 C150 70 170 60 200 54 L220 140 L170 140 C176 110 150 96 120 50Z" fill="${c.fur}" />
-          <path d="M60 60 C80 80 96 78 110 64 L100 50Z" fill="${c.fur}" />
-          <g fill="none" stroke="${c.stripe}" stroke-width="4" stroke-linecap="round" opacity=".7">
-            <path d="M96 84 q6 8 4 18" /><path d="M116 86 q6 8 4 18" />
-          </g>
-        </g>`;
+  function ears(kind, pose) {
+    const inner = kind === "neko" ? "#8b5f5a" : C.pinkEar;
+    if (pose === "curl") {
+      return `<path d="M50 50 L49 37 L62 49Z M112 50 L113 40 L102 50Z" fill="${inner}" />`;
     }
-    return `
-      <ellipse cx="128" cy="134" rx="90" ry="6" fill="#000" opacity=".08" />
-      ${pattern}
-      <g class="tail">${tail(kind, c, "M206 102 C210 130 150 140 92 134")}</g>
-      <ellipse cx="78" cy="128" rx="16" ry="8" fill="${c.white}" />`;
+    return `<path d="M50 52 L49 32 L68 44Z M150 52 L151 32 L132 44Z" fill="${inner}" />`;
   }
 
-  /**
-   * Build a cat SVG string.
-   * @param {"neko"|"dango"} kind
-   * @param {"sit"|"curl"} pose
-   */
   function catSVG(kind, pose = "sit") {
     const id = `cat${++uid}`;
+    ensureFilters();
     if (pose === "curl") {
       return `
-        <svg class="cat-svg" viewBox="0 0 230 145" aria-hidden="true" focusable="false">
-          ${defs(id)}
-          <g class="cat-body">
-            ${curlBody(kind, id)}
-            <g transform="translate(2 22) scale(.64) rotate(-10 100 92)">${head(kind, id)}</g>
+        <svg class="cat-svg" viewBox="0 0 236 152" aria-hidden="true" focusable="false">
+          <defs><clipPath id="${id}"><path d="${CURL}" /></clipPath></defs>
+          <ellipse cx="122" cy="142" rx="96" ry="6" fill="${INK}" opacity=".1" />
+          <g class="cat-body" filter="url(#ink-wobble)">
+            <g clip-path="url(#${id})">${curlCoat(kind)}</g>
+            ${ears(kind, "curl")}
+            <path d="${CURL}" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round" />
+            ${tail(kind, "M206 112 C196 146 120 150 66 140")}
+            <g transform="translate(72 90) scale(.86)"><g class="face">${face(kind)}</g></g>
           </g>
         </svg>`;
     }
     return `
-      <svg class="cat-svg" viewBox="0 0 210 226" aria-hidden="true" focusable="false">
-        ${defs(id)}
-        <g class="cat-body">
-          ${sitBody(kind, id)}
-          ${head(kind, id)}
+      <svg class="cat-svg" viewBox="0 0 210 222" aria-hidden="true" focusable="false">
+        <defs><clipPath id="${id}"><path d="${SIT}" /></clipPath></defs>
+        <ellipse cx="100" cy="212" rx="64" ry="6" fill="${INK}" opacity=".1" />
+        <g class="cat-body" filter="url(#ink-wobble)">
+          ${tail(kind, "M150 200 C190 204 202 178 192 156 C186 142 194 132 202 136")}
+          <g clip-path="url(#${id})">${sitCoat(kind)}</g>
+          ${ears(kind, "sit")}
+          <path d="${SIT}" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round" />
+          <g fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round">
+            <path d="M78 148 C75 172 75 192 77 207" /><path d="M122 148 C125 172 125 192 123 207" />
+            <path d="M100 194 V208" />
+          </g>
+          <g transform="translate(100 86)"><g class="face">${face(kind)}</g></g>
         </g>
       </svg>`;
   }
