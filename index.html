@@ -1,397 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coral Tsai — UI/UX Designer</title>
+    <meta name="author" content="Coral Tsai" />
+    <meta
+      name="description"
+      content="Hi, I'm Coral, a UI/UX designer with 5+ years of experience who designs with an inclusive mindset. Neko and Dango, my cats, will show you around."
+    />
+    <meta property="og:title" content="Coral Tsai — UI/UX Designer" />
+    <meta property="og:image" content="https://coraltsai.com/img/meta.png" />
+    <link rel="icon" href="/img/favicon/favicon-32x32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/img/favicon/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9G4E60PTGN"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-
       gtag("config", "G-9G4E60PTGN");
     </script>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="author" content="Coral Tsai" />
-    <meta name="keywords" content="UIUX, Designer, portfolio" />
-    <meta
-      name="description"
-      content="Hi, I am Coral, a UIUX Designer with 5+ years of experience who pursue inclusive mindset 🌈"
-    />
-    <meta property="og:image" content="https://coraltsai.com/img/meta.png" />
-    <title>Coral Tsai</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/icomoon/fonts/icomoon.ttf" />
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link
-      rel="stylesheet"
-      href="https://coral-tsai.github.io/portfolio/icomoon/fonts/icomoon.ttf"
-    />
-    <script
-      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-      integrity="sha384-I7E8VVD/imdYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-      crossorigin="anonymous"
-    ></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
-      integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
-      crossorigin="anonymous"
-    ></script>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-9G4E60PTGN"
-    ></script>
-    <script defer src="/js/marquee.js"></script>
+
+    <script defer src="/assets/js/cats.js"></script>
+    <script defer src="/assets/js/main.js"></script>
   </head>
 
   <body>
-    <div class="container header">
-      <div class="link myLogo"><a href="index.html">Coral Tsai</a></div>
-      <div class="link menu">
-        <a
-          class="LinkedIn"
-          href="https://www.linkedin.com/in/coral-tsai/"
-          target="_blank"
-          aria-label="LinkedIn"
-          ><i class="ph-duotone ph-linkedin-logo"></i>
-        </a>
-        <a
-          class="Write"
-          href="https://matters.town/@coraltsai"
-          target="_blank"
-          aria-label="Write Blog"
-          ><i class="ph-duotone ph-pencil-line"></i>
-        </a>
-        <a
-          class="Resume"
-          href="/resume_coral-tsai.pdf"
-          target="_blank"
-          aria-label="Resume"
-          ><i class="ph-duotone ph-read-cv-logo"></i>Resume</a
-        >
-      </div>
-    </div>
+    <a class="skip-link" href="#tour">Skip to projects</a>
 
-    <div class="container greet">
-      <div class="row">
-        <div class="col-md-2 photo"></div>
-        <div class="col-md-10 intro">
-          <div class="name">
-            Hello, I am Coral 👋 <br />
-            an
-            <span style="font-weight: 700">UIUX Designer</span>
-            with 5+ years of experience who pursue inclusive mindset 🌈
-          </div>
-          <div class="expertise">
-            Expertise in UI Design/ Develope, Prototyping, Interaction Design,
-            Infographic Design and Cross-functional Collaboration.
-          </div>
-          <span class="i-am">
-            💬 BTW, Coral is also an
-            <span class="main__word" id="typed"></span>.<br />
-          </span>
+    <header class="site-header">
+      <a class="logo" href="/">Coral Tsai</a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="#tour">Work</a></li>
+          <li><a href="#more">More</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <a class="pill" href="/resume_coral-tsai.pdf" target="_blank" rel="noopener">Resume</a>
+          </li>
+        </ul>
+      </nav>
+      <!-- Neko's favourite thing: a round ball. It rolls as you scroll. -->
+      <div class="ball-track" aria-hidden="true"><span class="ball"></span></div>
+    </header>
+
+    <main>
+      <!-- ===== Hero ===== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">UI/UX Designer · 5+ years</p>
+          <h1 id="hero-title">Hi, I'm Coral<span class="wave" aria-hidden="true">👋</span></h1>
+          <p class="lede">
+            I design systems, interfaces and data stories with an
+            <strong>inclusive mindset</strong> 🌈
+          </p>
+          <p class="expertise">
+            UI design &amp; development · Prototyping · Interaction design ·
+            Infographics · Cross-functional collaboration
+          </p>
+          <p class="meet">
+            Today's tour guides are my cats, <strong>Neko</strong>
+            <span lang="zh-Hant">(內褲)</span> and <strong>Dango</strong>
+            <span lang="zh-Hant">(短褲)</span>. Pet them, they purr.
+          </p>
+          <a class="btn" href="#tour">
+            Follow Neko &amp; Dango <span aria-hidden="true">↓</span>
+          </a>
         </div>
-      </div>
-    </div>
-    <div class="container project-group">
-      <div class="row first">
-        <div class="col-md">
-          <div class="project-card">
-            <a href="projects/civic-insights-NDA.html">
-              <div class="project-info">
-                <div class="project-name">Civic Insights</div>
-                <!-- <div class="description">
-                  The Petition Analysis system with AI-generated reports enables
-                  efficient policy decisions.
-                </div> -->
-                <div class="description">
-                  A comprehensive system for effectively analyzing diverse
-                  reports on citizen issues.
-                </div>
-              </div>
-              <div class="work-cover">
-                <img
-                  class="normal-img"
-                  src="/img/project/1999/1999_project-cover-normal.png"
-                  alt="Civic Insights - cover"
-                />
-                <img
-                  class="hover-img"
-                  src="/img/project/1999/1999_project-cover-hover.png"
-                  alt="Civic Insights - cover"
-                />
-              </div>
 
-              <div class="cata">
-                <span>System</span>
-                <span>UI Library</span>
-                <span>Data Viz</span>
+        <div class="hero-stage" aria-hidden="false">
+          <div class="toy toy-persimmon" aria-hidden="true"></div>
+          <div class="toy toy-bell" aria-hidden="true"></div>
+          <div class="cat-spot cat-spot--dango">
+            <p class="bubble bubble--left" data-bubble="dango" aria-hidden="true"></p>
+            <button class="cat" data-cat="dango" data-pose="sit" type="button" aria-label="Pet Dango, the calico"></button>
+          </div>
+          <div class="cat-spot cat-spot--neko">
+            <p class="bubble bubble--right" data-bubble="neko" aria-hidden="true"></p>
+            <button class="cat" data-cat="neko" data-pose="sit" type="button" aria-label="Pet Neko, the tuxedo cat"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Guided tour ===== -->
+      <section class="tour" id="tour" aria-labelledby="tour-title">
+        <div class="tour-guide" aria-label="Your guides">
+          <div class="guide-inner">
+            <div class="guide-cats">
+              <div class="cat-spot">
+                <p class="bubble bubble--up" data-guide-bubble="dango" aria-hidden="true"></p>
+                <button class="cat" data-cat="dango" data-pose="sit" type="button" aria-label="Pet Dango"></button>
+              </div>
+              <div class="cat-spot">
+                <p class="bubble bubble--up" data-guide-bubble="neko" aria-hidden="true"></p>
+                <button class="cat" data-cat="neko" data-pose="sit" type="button" aria-label="Pet Neko"></button>
+              </div>
+            </div>
+            <p class="treat-meter" aria-hidden="true">
+              Neko's snacks <span class="treat-dots"></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="tour-stops">
+          <h2 id="tour-title" class="section-title">
+            Selected work
+            <small>five stops, one snack each</small>
+          </h2>
+
+          <article class="stop" data-color="pink">
+            <a class="card" href="/projects/civic-insights-NDA.html">
+              <div class="card-cover">
+                <img src="/assets/img/covers/civic-insights.webp" alt="" width="1200" height="630" loading="lazy" />
+                <img class="hover" src="/assets/img/covers/civic-insights-hover.webp" alt="" width="1200" height="630" loading="lazy" />
+                <span class="treat" aria-hidden="true"></span>
+              </div>
+              <div class="card-body">
+                <span class="stop-no">01</span>
+                <h3>Civic Insights</h3>
+                <p>A comprehensive system for effectively analyzing diverse reports on citizen issues.</p>
+                <ul class="tags"><li>System</li><li>UI Library</li><li>Data Viz</li></ul>
               </div>
             </a>
-          </div>
-        </div>
-        <div class="col-md">
-          <div class="project-card">
-            <a href="projects/classic-movie.html">
-              <div class="project-info">
-                <div class="project-name">Classic Movie</div>
-                <div class="description">
-                  Discover timeless classics and recreate the unique romance of
-                  past times.
-                </div>
-              </div>
-              <div class="work-cover">
-                <img
-                  class="normal-img"
-                  src="/img/project/classic-movie/classic-movie_project-cover-normal.png"
-                  alt="Classic Movie - cover"
-                />
-                <img
-                  class="hover-img"
-                  src="/img/project/classic-movie/classic-movie_project-cover-hover.png"
-                  alt="Classic Movie - cover"
-                />
-              </div>
+            <ul class="cat-lines visually-hidden">
+              <li data-cat="dango">It turns piles of citizen petitions into reports people can actually read!</li>
+              <li data-cat="neko">Those round charts… are they donuts?</li>
+            </ul>
+          </article>
 
-              <div class="cata">
-                <span>Web Visual</span>
-                <span>Interaction</span>
-                <span>Data Viz</span>
+          <article class="stop" data-color="amber">
+            <a class="card" href="/projects/classic-movie.html">
+              <div class="card-cover">
+                <img src="/assets/img/covers/classic-movie.webp" alt="" width="1200" height="630" loading="lazy" />
+                <img class="hover" src="/assets/img/covers/classic-movie-hover.webp" alt="" width="1200" height="630" loading="lazy" />
+                <span class="treat" aria-hidden="true"></span>
+              </div>
+              <div class="card-body">
+                <span class="stop-no">02</span>
+                <h3>Classic Movie</h3>
+                <p>Discover timeless classics and recreate the unique romance of past times.</p>
+                <ul class="tags"><li>Web Visual</li><li>Interaction</li><li>Data Viz</li></ul>
               </div>
             </a>
-          </div>
-        </div>
-      </div>
-      <div class="row second">
-        <div class="col-md">
-          <div class="project-card">
-            <a href="/projects/alipedia.html">
-              <div class="project-info">
-                <div class="project-name">Alipedia APP</div>
-                <div class="description">
-                  App integrates features help tourists plan their trips more
-                  easily.
-                </div>
-              </div>
-              <div class="work-cover">
-                <img
-                  class="normal-img"
-                  src="/img/project/alipedia/alipedia_project-cover-normal.png"
-                  alt="VitaDataLink - cover"
-                />
-                <img
-                  class="hover-img"
-                  src="/img/project/alipedia/alipedia_project-cover-hover.png"
-                  alt="VitaDataLink - cover"
-                />
-              </div>
+            <ul class="cat-lines visually-hidden">
+              <li data-cat="dango">Film strips! So swishy~ Let me pull one out.</li>
+              <li data-cat="neko">1.33:1… that's a box. I like boxes.</li>
+            </ul>
+          </article>
 
-              <div class="cata">
-                <span>UX</span>
-                <span>Usability Testing</span>
+          <article class="stop" data-color="green">
+            <a class="card" href="/projects/alipedia.html">
+              <div class="card-cover">
+                <img src="/assets/img/covers/alipedia.webp" alt="" width="1200" height="630" loading="lazy" />
+                <img class="hover" src="/assets/img/covers/alipedia-hover.webp" alt="" width="1200" height="630" loading="lazy" />
+                <span class="treat" aria-hidden="true"></span>
+              </div>
+              <div class="card-body">
+                <span class="stop-no">03</span>
+                <h3>Alipedia App</h3>
+                <p>An app with features that help tourists plan their trips more easily.</p>
+                <ul class="tags"><li>UX</li><li>Usability Testing</li></ul>
               </div>
             </a>
-          </div>
-        </div>
+            <ul class="cat-lines visually-hidden">
+              <li data-cat="dango">Coral ran usability tests so trip planning feels easy.</li>
+              <li data-cat="neko">Map pins are round. Can I eat them?</li>
+            </ul>
+          </article>
 
-        <div class="col-md">
-          <div class="project-card">
-            <a href="projects/fast-sign.html">
-              <div class="project-info">
-                <div class="project-name">Fast-sign</div>
-                <div class="description">
-                  An online tool for secure, digital document signing with ease
-                  and speed.
-                </div>
+          <article class="stop" data-color="teal">
+            <a class="card" href="/projects/fast-sign.html">
+              <div class="card-cover">
+                <img src="/assets/img/covers/fast-sign.webp" alt="" width="1200" height="630" loading="lazy" />
+                <img class="hover" src="/assets/img/covers/fast-sign-hover.webp" alt="" width="1200" height="631" loading="lazy" />
+                <span class="treat" aria-hidden="true"></span>
               </div>
-              <div class="work-cover">
-                <img
-                  class="normal-img"
-                  src="/img/project/fast-sign/fast-sign_project-cover-normal.png"
-                  alt="Fast-sign - cover"
-                />
-                <img
-                  class="hover-img"
-                  src="/img/project/fast-sign/fast-sign_project-cover-hover.png"
-                  alt="Fast-sign - cover"
-                />
-              </div>
-
-              <div class="cata">
-                <span>UI</span>
-                <span>Spirit Chamber</span>
-                <span>Award</span>
+              <div class="card-body">
+                <span class="stop-no">04</span>
+                <h3>Fast-Sign</h3>
+                <p>An online tool for signing documents digitally and securely, with ease and speed.</p>
+                <ul class="tags"><li>UI</li><li>Spirit Chamber</li><li>Award</li></ul>
               </div>
             </a>
-          </div>
-        </div>
-        <div class="col-md">
-          <div class="project-card">
-            <a href="projects/scrum-game.html">
-              <div class="project-info">
-                <div class="project-name">Scrum Game</div>
-                <div class="description">
-                  A cute, interactive game for introducing and teaching Scrum
-                  framework basics.
-                </div>
-              </div>
-              <div class="work-cover">
-                <img
-                  class="normal-img"
-                  src="/img/project/scrum-game/scrum-normal.png"
-                  alt="Scrum Game - cover"
-                />
-                <img
-                  class="hover-img"
-                  src="/img/project/scrum-game/scrum-hover.png"
-                  alt="Scrum Game - cover"
-                />
-              </div>
+            <ul class="cat-lines visually-hidden">
+              <li data-cat="dango">I signed it with my tail. Legally binding~</li>
+              <li data-cat="neko">It won an award. Is the award edible?</li>
+            </ul>
+          </article>
 
-              <div class="cata">
-                <span>UI</span>
-                <span>Spirit Chamber</span>
-                <span>Award</span>
+          <article class="stop" data-color="navy">
+            <a class="card" href="/projects/scrum-game.html">
+              <div class="card-cover">
+                <img src="/assets/img/covers/scrum-game.webp" alt="" width="1200" height="630" loading="lazy" />
+                <img class="hover" src="/assets/img/covers/scrum-game-hover.webp" alt="" width="1200" height="630" loading="lazy" />
+                <span class="treat" aria-hidden="true"></span>
+              </div>
+              <div class="card-body">
+                <span class="stop-no">05</span>
+                <h3>Scrum Game</h3>
+                <p>A cute, interactive game that teaches the basics of the Scrum framework.</p>
+                <ul class="tags"><li>UI</li><li>Spirit Chamber</li><li>Award</li></ul>
               </div>
             </a>
+            <ul class="cat-lines visually-hidden">
+              <li data-cat="neko">Round pigs! In round helmets! ROUND!</li>
+              <li data-cat="dango">They're astronauts teaching Scrum, silly.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== More works ===== -->
+      <section class="more" id="more" aria-labelledby="more-title">
+        <h2 id="more-title" class="section-title">
+          Things they dragged in
+          <small>more design works</small>
+        </h2>
+        <ul class="polaroids">
+          <li>
+            <figure>
+              <img src="/assets/img/more/dv-10th.webp" alt="DailyView 10th anniversary beer can design" loading="lazy" />
+              <figcaption><span class="tag">Visual Design</span>DailyView 10th anniversary beer</figcaption>
+            </figure>
+          </li>
+          <li>
+            <a href="https://dailyview.tw/etfdepartmentstore/" target="_blank" rel="noopener">
+              <figure>
+                <img src="/assets/img/more/fubon-digital.webp" alt="ETF for Beginners website" loading="lazy" />
+                <figcaption><span class="tag">Web Design</span>ETF for Beginners</figcaption>
+              </figure>
+            </a>
+          </li>
+          <li>
+            <a href="https://hahow.in/certificates/63e7f3aab7cd9deaae4fc189" target="_blank" rel="noopener">
+              <figure>
+                <img src="/assets/img/more/hahow-html_css_js.webp" alt="Hahow website animation course certificate" loading="lazy" />
+                <figcaption><span class="tag">HTML, CSS, JS</span>Hahow · Website Animation</figcaption>
+              </figure>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/photo.php?fbid=976114457892608&amp;set=pb.100064821875991.-2207520000&amp;type=3" target="_blank" rel="noopener">
+              <figure>
+                <img src="/assets/img/more/tour-cola.webp" alt="Social media post illustration" loading="lazy" />
+                <figcaption><span class="tag">Visual Design</span>Social Media Post</figcaption>
+              </figure>
+            </a>
+          </li>
+          <li>
+            <a href="https://dailyview.tw/dba2024/" target="_blank" rel="noopener">
+              <figure>
+                <img src="/assets/img/more/2024-dba.webp" alt="2024 DailyView Online Awards event page" loading="lazy" />
+                <figcaption><span class="tag">Event Design</span>2024 DailyView Online Awards</figcaption>
+              </figure>
+            </a>
+          </li>
+          <li>
+            <a href="https://dailyview.tw/insight/detail/34" target="_blank" rel="noopener">
+              <figure>
+                <img src="/assets/img/more/ticc-seminar.webp" alt="Finance seminar key visual" loading="lazy" />
+                <figcaption><span class="tag">Visual Design</span>Finance Seminar</figcaption>
+              </figure>
+            </a>
+          </li>
+          <li>
+            <a href="https://dailyview.tw/insight/detail/39" target="_blank" rel="noopener">
+              <figure>
+                <img src="/assets/img/more/beauty-seminar.webp" alt="Cosmetic medicine webinar key visual" loading="lazy" />
+                <figcaption><span class="tag">Visual Design</span>Cosmetic Medicine Webinar</figcaption>
+              </figure>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.credodxbiomed.com/our-products/vitadatalink/" target="_blank" rel="noopener">
+              <figure>
+                <img src="/assets/img/more/vdl-normal.webp" alt="VitaDataLink data management system" loading="lazy" />
+                <figcaption><span class="tag">UI/UX Design</span>Data Management System</figcaption>
+              </figure>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== Nap time / contact ===== -->
+      <section class="nap" id="contact" aria-labelledby="contact-title">
+        <div class="nap-stage">
+          <p class="bubble bubble--up" data-bubble="secret" aria-live="polite">
+            Psst… pet me for a secret about Coral.
+          </p>
+          <div class="nap-cats">
+            <button class="cat" data-cat="neko" data-pose="curl" type="button" aria-label="Pet sleeping Neko"></button>
+            <button class="cat" data-cat="dango" data-pose="curl" data-secrets type="button" aria-label="Pet sleeping Dango to hear a secret"></button>
+            <span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>
           </div>
         </div>
-      </div>
-    </div>
-    <div class="marquee">
-      <div class="container more-design-works">More Design Works</div>
-      <ul class="marquee-content">
-        <li>
-          <img src="/img/project/marquee/DV-10th.jpg" alt="1" />
-          <div class="more-worls-tag">Visual Design</div>
-          <div class="note">DailyView 10th anniversary beer</div>
-        </li>
-        <li>
-          <a href="https://dailyview.tw/etfdepartmentstore/" target="_blank"
-            ><img src="/img/project/marquee/fubon-digital.png" alt="2"
-          /></a>
-          <div class="more-worls-tag">Web Design</div>
-          <div class="note">ETF for Beginners</div>
-        </li>
-        <!-- <li>
-          <a href="projects/scrum-game.html"
-            ><img src="/img/project/marquee/scrum-game.jpg" alt="3"
-          /></a>
-          <div class="more-worls-tag">UIUX Design</div>
-          <div class="note">Scrum Game</div>
-        </li> -->
-        <li>
-          <a
-            href="https://hahow.in/certificates/63e7f3aab7cd9deaae4fc189"
-            target="_blank"
-            ><img src="/img/project/marquee/hahow-HTML_CSS_JS.png" alt="3"
-          /></a>
-          <div class="more-worls-tag">Html, CSS, JS</div>
-          <div class="note">Hahow - Website Animation</div>
-        </li>
-        <li>
-          <a
-            href="https://www.facebook.com/photo.php?fbid=976114457892608&set=pb.100064821875991.-2207520000&type=3"
-            target="_blank"
-            ><img src="/img/project/marquee/tour-cola.png" alt="5"
-          /></a>
-          <div class="more-worls-tag">Visual Design</div>
-          <div class="note">Social Media Post</div>
-        </li>
-        <li>
-          <a href="https://dailyview.tw/dba2024/" target="_blank"
-            ><img src="/img/project/marquee/2024-dba.png" alt="6"
-          /></a>
-          <div class="more-worls-tag">Event Design</div>
-          <div class="note">2024 DailyView Online Awards</div>
-        </li>
-        <li>
-          <a href="https://dailyview.tw/insight/detail/34" target="_blank"
-            ><img src="/img/project/marquee/TICC-seminar.webp" alt="2"
-          /></a>
-          <div class="more-worls-tag">Visual Design</div>
-          <div class="note">Finance Seminar</div>
-        </li>
-        <li>
-          <a href="https://dailyview.tw/insight/detail/39" target="_blank"
-            ><img src="/img/project/marquee/beauty-seminar.webp" alt="2"
-          /></a>
-          <div class="more-worls-tag">Visual Design</div>
-          <div class="note">Cosmetic Medicine Webibar</div>
-        </li>
-        <li>
-          <a
-            href="https://www.credodxbiomed.com/our-products/vitadatalink/"
-            target="_blank"
-            ><img src="/img/project/marquee/vdl-normal.jpg" alt="6"
-          /></a>
-          <div class="more-worls-tag">UIUX Design</div>
-          <div class="note">Data Management System</div>
-        </li>
-      </ul>
-    </div>
+        <div class="nap-copy">
+          <h2 id="contact-title">That's the tour. Nap time.</h2>
+          <p>If you'd like to work together, the humans are awake. Say hi!</p>
+          <ul class="contact-links">
+            <li><a class="btn" href="https://www.linkedin.com/in/coral-tsai/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a class="btn btn--ghost" href="https://matters.town/@coraltsai" target="_blank" rel="noopener">Blog</a></li>
+            <li><a class="btn btn--ghost" href="/resume_coral-tsai.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span data-year>2026</span> Coral Tsai · Designed with Figma, built by hand, supervised by two cats.</p>
+    </footer>
+
+    <p class="visually-hidden" role="status" id="purr-status"></p>
   </body>
-  <div class="footer">
-    <div class="copyright"></div>
-    <!-- <div class="copyright">
-      © 2024 <span class="icon-figma"> & </span>
-      <span class="icon-github"></span>
-      by Coral
-    </div> -->
-
-    <div class="footer-body"></div>
-    <div class="footer-head"></div>
-  </div>
-  <button onclick="topFunction()" id="myBtn" title="Go to top"></button>
-  <script>
-    // Get the button
-    let mybutton = document.getElementById("myBtn");
-
-    // When the user scrolls down 20px from the top of the document, show the button
-    window.onscroll = function () {
-      scrollFunction();
-    };
-
-    function scrollFunction() {
-      if (
-        document.body.scrollTop > 20 ||
-        document.documentElement.scrollTop > 20
-      ) {
-        mybutton.classList.add("on");
-      } else {
-        mybutton.classList.remove("on");
-      }
-    }
-
-    // When the user clicks on the button, scroll to the top of the document
-    function topFunction() {
-      document.body.scrollTop = 0;
-      document.documentElement.scrollTop = 0;
-    }
-  </script>
-  <script>
-    var typed = new Typed("#typed", {
-      strings: [
-        "AIDA Freediver",
-        "Ailurophile (cat lover)",
-        "Artist of Candle",
-        "INFJ",
-        // "Yogist",
-        // "Aromatherapist",
-        // "Ikebana artist",
-      ],
-      typeSpeed: 100,
-      backSpeed: 40,
-      backDelay: 2400,
-      loop: true,
-    });
-  </script>
 </html>
