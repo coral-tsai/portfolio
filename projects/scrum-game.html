@@ -1,418 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scrum Game | Coral Tsai</title>
+    <meta name="author" content="Coral Tsai" />
+    <meta name="description" content="A cute, interactive game that teaches the basics of the Scrum framework." />
+    <meta property="og:title" content="Scrum Game | Coral Tsai" />
+    <meta property="og:image" content="https://coraltsai.com/assets/img/covers/scrum-game.webp" />
+    <link rel="icon" href="/img/favicon/favicon-32x32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <link rel="stylesheet" href="/assets/css/project.css" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9G4E60PTGN"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-
       gtag("config", "G-9G4E60PTGN");
     </script>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Scrum Game | Coral Tsai</title>
-    <link rel="icon" type="image/x-icon" href="/img/favicon/favicon.ico" />
-    <link rel="icon" type="image/x-icon" href="/img/favicon/favicon.ico" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../icomoon/fonts/icomoon.ttf" />
 
-    <script defer src="/js/js.js"></script>
-    <script defer src="/js/scroll-nav.js"></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-      integrity="sha384-I7E8VVD/imdYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
-      integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
-      crossorigin="anonymous"
-    ></script>
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script defer src="/assets/js/cats.js"></script>
+    <script defer src="/assets/js/site.js"></script>
+    <script defer src="/assets/js/project.js"></script>
   </head>
-  <body class="project page-scrum-game">
-    <a href="/index.html" class="backBtn">Back</a>
 
-    <div class="section-menu" id="id_section_menu">
-      <nav id="myScrollspy" class="container-fluid">
-        <ul class="nav">
-          <li class="overview">
-            <a class="nav-link" href="#overview">Overview</a>
-          </li>
-          <li class="process">
-            <a class="nav-link" href="#process">Process</a>
-          </li>
-          <li class="approach">
-            <a class="nav-link" href="#approach">approach</a>
-          </li>
-          <li class="to-top">
-            <button
-              onclick="topFunction()"
-              id="pageNavMyBtn"
-              title="Go to top"
-            ></button>
+  <body class="project" data-accent="periwinkle">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <a class="logo" href="/">Coral Tsai</a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="/#tour">Work</a></li>
+          <li><a href="/#more">More</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <a class="pill" href="/resume_coral-tsai.pdf" target="_blank" rel="noopener">Resume</a>
           </li>
         </ul>
       </nav>
-    </div>
+      <div class="ball-track" aria-hidden="true"><span class="ball"></span></div>
+    </header>
 
-    <div class="page-work-cover">
-      <img src="/img/project/scrum-game/Thumbnail.jpg" alt="1999" />
-    </div>
+    <main id="content">
+      <section class="p-hero" aria-labelledby="page-title">
+        <a class="back-link" href="/#tour"><span aria-hidden="true">←</span> Back to the tour</a>
+        <h1 id="page-title">Scrum Game</h1>
+        <p class="tagline">A cute, interactive game that teaches the basics of the Scrum framework.</p>
+        <ul class="tags"><li>UI</li><li>Spirit Chamber</li><li>Award</li></ul>
+        <figure class="p-cover">
+          <img src="/assets/img/projects/scrum-game/cover.webp" alt="Pixel-art cover: four space pigs in helmets on a mission at "Scrum newbie village"" width="2000" height="600" />
+        </figure>
+      </section>
 
-    <div class="work-container">
-      <section class="section overview" id="overview">
-        <div class="container">
-          <div class="paragraph">
-            <div class="row">
-              <div class="col-md-5">
-                <div class="section-title">Scrum Game</div>
-                <div class="project-value">
-                  A cute, interactive game for introducing and teaching Scrum
-                  framework basics.
-                </div>
-              </div>
-              <div class="col-md">
-                <div class="rough-detail">
-                  <div class="myRole">UIUX Designer <br /></div>
-                  <div class="description">
-                    It was the 3rd week's theme of the
-                    <a
-                      class="p-link"
-                      href="https://2022.thef2e.com/news/"
-                      target="_blank"
-                      >The F2E</a
-                    >
-                    Fourth Frontend & UI Mastery Event organized by
-                    <a
-                      class="p-link"
-                      href="https://www.hexschool.com/"
-                      target="_blank"
-                      >HexSchool</a
-                    >. The event features collaborative relay between UIUX and
-                    front-end engineer. Each week, a different challenge is
-                    presented, where front-end engineers can use the UIUX
-                    designers' drafts to produce a complete work together.
-                  </div>
-                  <div class="timeline">2022 Oct - Nov</div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <section class="p-meta" aria-label="Project details">
+        <div>
+          <h2>My role</h2>
+          <p class="role">UI/UX Designer</p>
+          <p>
+            It was the 3rd week's theme of
+            <a href="https://2022.thef2e.com/news/" target="_blank" rel="noopener">The F2E</a>, the fourth Frontend &amp;
+            UI Mastery Event organized by
+            <a href="https://www.hexschool.com/" target="_blank" rel="noopener">HexSchool</a>. The event features a
+            collaborative relay between UI/UX designers and front-end engineers. Each week a different challenge is
+            presented, and front-end engineers use the designers' drafts to produce a complete work together.
+          </p>
+        </div>
+        <div>
+          <h2>Timeline</h2>
+          <p><strong>2022 Oct – Nov</strong></p>
+        </div>
+        <div>
+          <h2>Files</h2>
+          <ul>
+            <li>
+              <a class="btn" href="https://www.figma.com/design/SiglTBFxYLEYIyQpzUqqny/week3_scrum-quickguide?node-id=0-1&amp;t=MkukE6EhSBYyzKFP-1" target="_blank" rel="noopener">Figma file</a>
+            </li>
+          </ul>
         </div>
       </section>
-      <div class="section goal">
-        <div class="container">
-          <div class="paragraph">
-            <div class="row">
-              <div class="col-md-3 section-title">The Goal</div>
-              <div class="col-md-9">
-                <ul>
-                  <li>
-                    I can learn about the roles in Scrum and their
-                    responsibilities on the webpage.
-                  </li>
-                  <li>I can learn about the Sprint process on the webpage.</li>
-                </ul>
-              </div>
+
+      <div class="p-layout">
+        <nav class="toc" aria-label="Chapters">
+          <div class="toc-inner">
+            <p class="toc-label">On this page</p>
+            <ol>
+              <li><a href="#overview">The goal</a></li>
+              <li><a href="#process">Process</a></li>
+              <li><a href="#approach">Design approach</a></li>
+              <li><a href="#result">Result</a></li>
+              <li><a href="#reflection">Reflection</a></li>
+            </ol>
+            <div class="toc-cat">
+              <button class="cat" data-cat="dango" data-pose="sit" type="button" aria-label="Pet Dango"></button>
             </div>
           </div>
-        </div>
+        </nav>
+
+        <article class="p-body">
+          <section class="chapter" id="overview">
+            <h2><span class="num" aria-hidden="true">01</span> The goal</h2>
+            <ol class="checklist">
+              <li><strong>I can learn about the roles in Scrum and their responsibilities on the webpage.</strong></li>
+              <li><strong>I can learn about the Sprint process on the webpage.</strong></li>
+            </ol>
+          </section>
+
+          <section class="chapter" id="process">
+            <h2><span class="num" aria-hidden="true">02</span> Process</h2>
+            <ol class="steps">
+              <li class="mine"><strong>Study the needs</strong>Identify and understand the theme goals</li>
+              <li class="mine"><strong>Research</strong>Study how Scrum works</li>
+              <li class="mine"><strong>Design</strong>Create UI visual design to meet goals</li>
+              <li class="mine"><strong>Hand off design</strong>Prepare and transfer final designs</li>
+            </ol>
+          </section>
+
+          <section class="chapter" id="approach">
+            <h2><span class="num" aria-hidden="true">03</span> Design approach</h2>
+
+            <h3>Scenario &amp; persona <span class="aside">Provided by competition organizer</span></h3>
+            <div class="grid-2">
+              <div class="panel persona">
+                <h4>User A</h4>
+                <p>
+                  New employees must quickly gain a basic understanding of the Scrum process to establish a common language
+                  within the team.
+                </p>
+                <p class="pain">
+                  Training materials are incomplete, and senior employees have tasks to handle, so they can’t provide
+                  enough resources immediately.
+                </p>
+              </div>
+              <div class="panel persona">
+                <h4>User B</h4>
+                <p>People who have come across the term Scrum and want to understand the process and basic concepts.</p>
+                <p class="pain">
+                  There is too much information, making it hard to know where to start, and the written explanations are
+                  somewhat difficult to read.
+                </p>
+              </div>
+            </div>
+
+            <h3>Wireframe <span class="aside">Provided by competition organizer</span></h3>
+            <figure class="shot">
+              <img src="/assets/img/projects/scrum-game/wireframe1.webp" alt="Organizer's wireframe, part 1" width="1600" height="454" loading="lazy" />
+            </figure>
+            <figure class="shot">
+              <img src="/assets/img/projects/scrum-game/wireframe2.webp" alt="Organizer's wireframe, part 2" width="1600" height="525" loading="lazy" />
+            </figure>
+
+            <h3>Research</h3>
+            <p>I researched how Scrum works and read relevant articles, finally deciding to use pigs as my characters.</p>
+            <figure class="shot">
+              <img src="/assets/img/projects/scrum-game/pigs.webp" alt="Pixel pig character sketches" width="1600" height="680" loading="lazy" />
+            </figure>
+            <figure class="shot">
+              <img src="/assets/img/projects/scrum-game/pig-chicken.webp" alt="The classic Scrum chicken and pig cartoon" width="1600" height="568" loading="lazy" />
+              <figcaption>
+                Image source:
+                <a href="https://www.michaelvizdos.com/resources/scrum-chicken-pig-cartoon-origin#gsc.tab=0" target="_blank" rel="noopener">Michael Vizdos, “Scrum chicken and pig cartoon”</a>
+              </figcaption>
+            </figure>
+
+            <h3>Hi-fi mockup &amp; hand-off</h3>
+            <ul class="link-list">
+              <li><a href="https://www.figma.com/design/SiglTBFxYLEYIyQpzUqqny/week3_scrum-quickguide?node-id=0-1&amp;t=MkukE6EhSBYyzKFP-1" target="_blank" rel="noopener">Figma file ↗</a></li>
+            </ul>
+            <figure class="shot">
+              <img src="/assets/img/projects/scrum-game/figma.webp" alt="Hi-fi pixel-style mockups in Figma" width="1600" height="820" loading="lazy" />
+            </figure>
+          </section>
+
+          <section class="chapter" id="result">
+            <h2><span class="num" aria-hidden="true">04</span> Result</h2>
+            <h3>Appreciation</h3>
+            <p>
+              Thanks to these engineers for choosing my design in development. Appreciate all their hard work! Everyone's
+              feedback helped me to improve, and I see there’s still much room for growth.
+            </p>
+            <ul class="people">
+              <li>
+                <strong>IreneLee</strong>
+                <a href="https://irenelee18.github.io/f2e-4th-week3/" target="_blank" rel="noopener">Work</a>
+                <a href="https://2022.thef2e.com/users/12061549261446563795/" target="_blank" rel="noopener">Profile</a>
+              </li>
+              <li>
+                <strong>Sean Coding</strong>
+                <a href="https://lashawty.github.io/f2e_2022_week3_sean/" target="_blank" rel="noopener">Work</a>
+                <a href="https://github.com/lashawty/" target="_blank" rel="noopener">Profile</a>
+              </li>
+              <li>
+                <strong>LingXuan</strong>
+                <a href="https://lingxuan0618.github.io/f2e2022week3/#/" target="_blank" rel="noopener">Work</a>
+                <a href="https://2022.thef2e.com/users/12061549261446456308/" target="_blank" rel="noopener">Profile</a>
+              </li>
+              <li>
+                <strong>布魯諾</strong>
+                <a href="https://bruno-yu.github.io/TheF2E_2022_scrum_quickguide/#/" target="_blank" rel="noopener">Work</a>
+                <a href="https://www.facebook.com/profile.php?id=100000734556383" target="_blank" rel="noopener">Profile</a>
+              </li>
+              <li>
+                <strong>丟丟</strong>
+                <a href="https://diuer.github.io/2022_f2e_w3/" target="_blank" rel="noopener">Work</a>
+                <a href="https://2022.thef2e.com/users/12061579703802241725/" target="_blank" rel="noopener">Profile</a>
+              </li>
+              <li>
+                <strong>potatolee</strong>
+                <a href="https://potatoleee.github.io/2022THEF2E_3_Scrum/" target="_blank" rel="noopener">Work</a>
+                <a href="https://github.com/potatoleee?tab=repositories" target="_blank" rel="noopener">Profile</a>
+              </li>
+            </ul>
+
+            <div class="note note--win">
+              <h4>Award</h4>
+              <p>Thanks to the judges, this week’s theme received an honorable mention!</p>
+            </div>
+            <figure class="shot">
+              <img src="/assets/img/projects/scrum-game/award.webp" alt="The F2E 2022 week 3 honorable mention certificate" width="1200" height="800" loading="lazy" />
+            </figure>
+          </section>
+
+          <section class="chapter" id="reflection">
+            <h2><span class="num" aria-hidden="true">05</span> Reflection</h2>
+            <p class="lead">
+              As soon as the task was announced, I decided to use a pixel style. I really liked the final work I made, but
+              I think there are many ways to make it better.
+            </p>
+            <p>
+              For example, adding more details to the visuals and including some space elements could make it feel more
+              like a space mission. I also want to improve the interactivity to make it smoother. For instance, after each
+              challenge, instead of just showing a message when the user fails, if there was an option to show the correct
+              answer, users could continue to the next challenge without waiting to figure it out.
+            </p>
+            <p>
+              This competition was really fun! I got to see many skilled competitors and gained more experience working
+              with engineers. I learned a lot. Thanks to the organizers!
+            </p>
+          </section>
+        </article>
       </div>
-      <section class="section process" id="process">
-        <div class="container">
-          <div class="paragraph">
-            <div class="section-title">project process</div>
-          </div>
-          <div class="paragraph"></div>
-          <div class="paragraph">
-            <img
-              src="/img/project/scrum-game/approach/project-process.png"
-              alt=""
-            />
-          </div>
+
+      <section class="p-next" aria-labelledby="next-title">
+        <div class="cat-spot">
+          <p class="bubble" data-line="That was the last one… wanna go round again? Round!" aria-hidden="true"></p>
+          <button class="cat" data-cat="neko" data-pose="sit" type="button" aria-label="Pet Neko"></button>
         </div>
+        <a class="card" href="/projects/civic-insights-NDA.html">
+          <div class="card-cover">
+            <img src="/assets/img/covers/civic-insights.webp" alt="" width="1200" height="630" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <small>Next stop</small>
+            <h2 id="next-title">Civic Insights <span aria-hidden="true">→</span></h2>
+            <p>A comprehensive system for effectively analyzing diverse reports on citizen issues.</p>
+          </div>
+        </a>
       </section>
-      <section class="section approach" id="approach">
-        <div class="container">
-          <div class="paragraph">
-            <div class="section-title">Design approach</div>
-          </div>
-          <div class="paragraph scenario-persona">
-            <div class="sub-title">
-              <span>Scenario & Persona</span>
-              <span class="tag">Provided by competition organizer</span>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                <div class="persona">
-                  <div class="user">
-                    <i class="ph-fill ph-user"></i><br />
-                    User A
-                  </div>
-                  <div class="scenario">
-                    New employees must quickly gain a basic understanding of the
-                    Scrum process to establish a common language within the
-                    team.
-                  </div>
-                  <div class="problem">
-                    <i class="ph-fill ph-smiley-sad"></i>
-                    Training materials are incomplete, and senior employees have
-                    tasks to handle, so they can’t provide enough resources
-                    immediately.
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="persona">
-                  <div class="user">
-                    <i class="ph-fill ph-user"></i><br />
-                    User B
-                  </div>
-                  <div class="scenario">
-                    People who have come across the term Scrum and want to
-                    understand the process and basic concepts.
-                  </div>
-                  <div class="problem">
-                    <i class="ph-fill ph-smiley-sad"></i> There is too much
-                    information, making it hard to know where to start, and the
-                    written explanations are somewhat difficult to read.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="paragraph">
-            <div class="sub-title">
-              <span>Wireframe</span>
-              <span class="tag">Provided by competition organizer</span>
-            </div>
 
-            <div>
-              <img
-                src="/img/project/scrum-game/approach/wireframe1.png"
-                alt=""
-              />
-              <img
-                src="/img/project/scrum-game/approach/wireframe2.png"
-                alt=""
-              />
-            </div>
-          </div>
-          <div class="paragraph">
-            <div class="sub-title">Research</div>
-            <div>
-              I researched how Scrum works and readed relevant articles, finally
-              deciding to use pigs as my character.
-            </div>
-            <img src="/img/project/scrum-game/approach/pigs.png" alt="" />
-            <img
-              src="/img/project/scrum-game/approach/scrum-pig-chicken.png"
-              alt=""
-            />
-            <div>
-              Image Source:
-              <a
-                href="https://www.michaelvizdos.com/resources/scrum-chicken-pig-cartoon-origin#gsc.tab=0"
-                target="_blank"
-                >Link</a
-              >
-            </div>
-          </div>
-
-          <div class="paragraph">
-            <div class="sub-title">Hi-Fi Mockup <br />Hand off</div>
-            <a
-              class="external-link"
-              href="https://www.figma.com/design/SiglTBFxYLEYIyQpzUqqny/week3_scrum-quickguide?node-id=0-1&t=MkukE6EhSBYyzKFP-1"
-              target="_blank"
-              >Figma file</a
-            >
-            <img
-              src="/img/project/scrum-game/approach/figma-screenshot.png"
-              alt=""
-            />
-          </div>
-          <div class="paragraph result">
-            <div class="sub-title">Result</div>
-            <div class="appreciation">
-              <div class="title">
-                <i class="ph-fill ph-hands-praying"></i>Appreciation
-              </div>
-              <div class="note">
-                Thanks to these engineers for choosing my design in development.
-                Appreciate all their hard work! Everyone's feedback helped me to
-                improve, and I see there’s still much for growth.
-              </div>
-              <div class="container list">
-                <div class="row">
-                  <div class="col-md">
-                    IreneLee<a
-                      href="https://irenelee18.github.io/f2e-4th-week3/"
-                      target="_blank"
-                      >Work Link</a
-                    ><a
-                      href="https://2022.thef2e.com/users/12061549261446563795/"
-                      target="_blank"
-                      >Personal Link</a
-                    >
-                  </div>
-                  <div class="col-md">
-                    Sean Coding<a
-                      href="https://lashawty.github.io/f2e_2022_week3_sean/"
-                      target="_blank"
-                      >Work Link</a
-                    ><a href="https://github.com/lashawty/" target="_blank"
-                      >Personal Link</a
-                    >
-                  </div>
-                  <div class="col-md">
-                    LingXuan<a
-                      href="https://lingxuan0618.github.io/f2e2022week3/#/"
-                      target="_blank"
-                      >Work Link</a
-                    ><a
-                      href="https://2022.thef2e.com/users/12061549261446456308/"
-                      target="_blank"
-                      >Personal Link</a
-                    >
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="col-md">
-                    布魯諾<a
-                      href="https://bruno-yu.github.io/TheF2E_2022_scrum_quickguide/#/"
-                      target="_blank"
-                      >Work Link</a
-                    ><a
-                      href="https://www.facebook.com/profile.php?id=100000734556383"
-                      target="_blank"
-                      >Personal Link</a
-                    >
-                  </div>
-
-                  <div class="col-md">
-                    丟丟<a
-                      href="https://diuer.github.io/2022_f2e_w3/"
-                      target="_blank"
-                      >Work Link</a
-                    ><a
-                      href="https://2022.thef2e.com/users/12061579703802241725/"
-                      target="_blank"
-                      >Personal Link</a
-                    >
-                  </div>
-                  <div class="col-md">
-                    potatolee<a
-                      href="https://potatoleee.github.io/2022THEF2E_3_Scrum/"
-                      target="_blank"
-                      >Work Link</a
-                    ><a
-                      href="https://github.com/potatoleee?tab=repositories"
-                      target="_blank"
-                      >Personal Link</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="award">
-              <div class="title">
-                <i class="ph-fill ph-medal-military"></i>Award
-              </div>
-              <div class="note">
-                Thanks to the judges, this week’s theme received an honorable
-                mention!
-              </div>
-              <div>
-                <img
-                  src="/img/project/scrum-game/2022TheF2E-W3-Coral.png"
-                  alt=""
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+      <section class="p-thanks" id="contact" aria-labelledby="thanks-title">
+        <h2 id="thanks-title">Thank you for stopping by!</h2>
+        <p>I appreciate your time and look forward to connecting with you.</p>
+        <ul class="contact-links">
+          <li><a class="btn" href="https://www.linkedin.com/in/coral-tsai/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="btn btn--ghost" href="mailto:yashan.tsai@gmail.com">Email</a></li>
+          <li><a class="btn btn--ghost" href="/resume_coral-tsai.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+        </ul>
       </section>
-      <div class="section reflection">
-        <div class="container">
-          <div class="paragraph">
-            <div class="section-title">Reflection</div>
-          </div>
+    </main>
 
-          <div class="paragraph">
-            <div class="row">
-              <div class="col-md-10">
-                As soon as the task was announced, I decided to use a pixel
-                style. I really liked the final work I made, but I think there
-                are many ways to make it better. For example, adding more
-                details to the visuals and including some space elements could
-                make it feel more like a space mission. I also want to improve
-                the interactivity to make it smoother. For instance, after each
-                challenge, instead of just showing a message when the user
-                fails, if there was an option to show the correct answer, users
-                could continue to the next challenge without waiting to figure
-                it out.
-                <br />
-                <br />
-                This competition was really fun! I got to see many skilled
-                competitors and gained more experience working with engineers. I
-                learned a lot—thanks to the organizers!
-              </div>
-              <div class="col-md-2"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="section thanks">
-        Thank you for stopping by!
-        <br />
-        I appreciate your time, looking forward to connecting with you.
-        <div class="contact">
-          <a href="https://www.linkedin.com/in/coral-tsai/" target="_blank"
-            ><i class="ph-duotone ph-linkedin-logo"></i
-          ></a>
-          <a href="mailto:yashan.tsai@gmail.com" target="_blank"
-            ><i class="ph-duotone ph-envelope"></i
-          ></a>
-          <a href="/resume_coral-tsai.pdf" class="resume" target="_blank"
-            >Resume</a
-          >
-        </div>
-      </div>
-    </div>
+    <footer class="site-footer">
+      <p>© 2026 Coral Tsai · Designed with Figma, built by hand, supervised by two cats.</p>
+    </footer>
   </body>
-  <script>
-    // Get the button
-    let mybutton = document.getElementById("pageNavMyBtn");
-
-    // When the user scrolls down 20px from the top of the document, show the button
-    window.onscroll = function () {
-      scrollFunction();
-    };
-    function scrollFunction() {
-      if (
-        document.body.scrollTop > 20 ||
-        document.documentElement.scrollTop > 20
-      ) {
-        mybutton.classList.add("on");
-      } else {
-        mybutton.classList.remove("on");
-      }
-    }
-
-    // When the user clicks on the button, scroll to the top of the document
-    function topFunction() {
-      document.body.scrollTop = 0;
-      document.documentElement.scrollTop = 0;
-    }
-  </script>
 </html>
